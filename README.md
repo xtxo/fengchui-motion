@@ -1,6 +1,6 @@
-# 风吹AI · 影像风格与 Skill 档案库 (`fengchui-motion`)
+# 风吹影画 · FengChui Motion (`fengchui-motion`)
 
-**黑白灰极简电影画廊 + 可复刻 AI 短片 Agent Skill 开源仓库。**
+**风吹AI 宣纸国风影视作品集 + 可复刻 AI 短片 Agent Skill 开源仓库。**
 
 - 🌐 **在线展厅（GitHub Pages）**：https://xtxo.github.io/fengchui-motion/
 - 🎬 **首页原则**：只展示最终成片作品；点击任意作品进入 **专属详情页（`#work/<id>`）**，完整查看制作过程、先图后片 2K 定桩原画、合片前分段单镜与标准 **`SKILL.md`**。
