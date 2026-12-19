@@ -1,0 +1,129 @@
+{
+  "brand": {
+    "zh": "风吹影画",
+    "en": "FENGCHUI MOTION",
+    "seal": "风",
+    "tagline_zh": "风吹AI 开源影视风格库与精品短片放映厅——每一支成片，都沉淀为一套可复用的 Agent Skill 制作方法论。",
+    "tagline_en": "Curated AI film styles, festive shorts, and reproducible Agent Skills by FengChui AI.",
+    "repo": "https://github.com/xtxo/fengchui-motion"
+  },
+  "categories": [
+    { "id": "all", "zh": "全部", "en": "All" },
+    { "id": "cctv", "zh": "央视国潮", "en": "CCTV Festive" },
+    { "id": "city", "zh": "城市单镜", "en": "City Shots" }
+  ],
+  "films": [
+    {
+      "id": "golden-lamb-odyssey",
+      "category": "cctv",
+      "category_zh": "央视国潮",
+      "category_en": "CCTV Festive",
+      "duration": "00:26",
+      "title_zh": "金羊游九州 · 五城贺岁",
+      "title_en": "Golden Lamb Odyssey · Five Cities",
+      "desc_zh": "一只红金小福羊一镜穿越北京、杭州、广州、成都与上海五城年味，高燃提速衔接央视鎏金国潮包装。",
+      "desc_en": "A lively crimson-and-gold Year of the Goat lamb dashes seamlessly across Beijing, Hangzhou, Guangzhou, Chengdu, and Shanghai.",
+      "video": "media/videos/golden-lamb-odyssey.mp4",
+      "poster": "media/posters/golden-lamb-odyssey.jpg",
+      "skill_id": "cctv-festive-city-odyssey",
+      "skill_path": "skills/cctv-festive-city-odyssey/SKILL.md",
+      "featured": true
+    },
+    {
+      "id": "beijing-palace",
+      "category": "city",
+      "category_zh": "城市单镜",
+      "category_en": "City Shot",
+      "duration": "00:08",
+      "title_zh": "北京 · 故宫红墙瑞雪",
+      "title_en": "Beijing · Snowy Forbidden City",
+      "desc_zh": "院线级 3D 流畅动效：小福羊踏雪飞奔红墙飞檐，红绸金星跃过宫门，空翻扎入巨型大红灯笼。",
+      "desc_en": "Theatrical 3D CGI: the agile lamb gallops across sunlit snowy palace walls and leaps into a glowing crimson lantern.",
+      "video": "media/videos/beijing-palace.mp4",
+      "poster": "media/posters/beijing-palace.jpg",
+      "skill_id": "cctv-festive-city-odyssey",
+      "skill_path": "skills/cctv-festive-city-odyssey/SKILL.md"
+    },
+    {
+      "id": "hangzhou-westlake",
+      "category": "city",
+      "category_zh": "城市单镜",
+      "category_en": "City Shot",
+      "duration": "00:08",
+      "title_zh": "杭州 · 西湖断桥锦鲤",
+      "title_en": "Hangzhou · West Lake Koi",
+      "desc_zh": "新中式青绿水墨国画：乘朱红油纸伞轻点金鱼，万鱼夹道穿断桥，漫天桃花雨与金墨破屏而出。",
+      "desc_en": "Neo-Chinese ink wash: riding a scarlet oil-paper umbrella boat beneath Broken Bridge escorted by leaping golden koi.",
+      "video": "media/videos/hangzhou-westlake.mp4",
+      "poster": "media/posters/hangzhou-westlake.jpg",
+      "skill_id": "cctv-festive-city-odyssey",
+      "skill_path": "skills/cctv-festive-city-odyssey/SKILL.md"
+    },
+    {
+      "id": "guangzhou-canton",
+      "category": "city",
+      "category_zh": "城市单镜",
+      "category_en": "City Shot",
+      "duration": "00:08",
+      "title_zh": "广州 · 小蛮腰花城新春",
+      "title_en": "Guangzhou · Flower City Night",
+      "desc_zh": "高饱和岭南花市潮玩 3D：头戴迷你醒狮帽跃过桃花雨与金桔灯市，小蛮腰烟花齐放空翻入灯海。",
+      "desc_en": "Vibrant Lingnan 3D: wearing a mini lion-dance headband, leaping through peach blossoms before sparkling Canton Tower fireworks.",
+      "video": "media/videos/guangzhou-canton.mp4",
+      "poster": "media/posters/guangzhou-canton.jpg",
+      "skill_id": "cctv-festive-city-odyssey",
+      "skill_path": "skills/cctv-festive-city-odyssey/SKILL.md"
+    },
+    {
+      "id": "chengdu-panda",
+      "category": "city",
+      "category_zh": "城市单镜",
+      "category_en": "City Shot",
+      "duration": "00:04",
+      "title_zh": "成都 · 宽窄巷子熊猫烟火",
+      "title_en": "Chengdu · Panda & Teahouse",
+      "desc_zh": "吉卜力 × 新海诚暖彩 2D 手绘：与红围巾大熊猫脆响击掌，叼起金色仙女棒疾驰川西红灯笼飞檐。",
+      "desc_en": "Hand-painted 2D cel animation: high-fiving a red-scarf giant panda and sprinting across lantern-lit Chengdu rooftops.",
+      "video": "media/videos/chengdu-panda.mp4",
+      "poster": "media/posters/chengdu-panda.jpg",
+      "skill_id": "cctv-festive-city-odyssey",
+      "skill_path": "skills/cctv-festive-city-odyssey/SKILL.md"
+    },
+    {
+      "id": "shanghai-bund",
+      "category": "city",
+      "category_zh": "城市单镜",
+      "category_en": "City Shot",
+      "duration": "00:08",
+      "title_zh": "上海 · 外滩祥云霓虹",
+      "title_en": "Shanghai · Neon Bund Drift",
+      "desc_zh": "赛博国潮流光 3D：踩金色祥云疾驰东方明珠与双全息锦鲤，极速冲穿红灯笼隧道爆出彩虹冰晶。",
+      "desc_en": "Neon chinoiserie 3D: surfing a golden cloud hoverboard past the Oriental Pearl Tower and bursting through a red-lantern tunnel.",
+      "video": "media/videos/shanghai-bund.mp4",
+      "poster": "media/posters/shanghai-bund.jpg",
+      "skill_id": "cctv-festive-city-odyssey",
+      "skill_path": "skills/cctv-festive-city-odyssey/SKILL.md"
+    }
+  ],
+  "artworks": [
+    { "id": "ref-01", "src": "media/refs/01-lamb-sheet.jpg", "title_zh": "主角定妆三视图", "title_en": "Hero Character Sheet", "tag_zh": "角色母版", "tag_en": "Character Sheet" },
+    { "id": "ref-02", "src": "media/refs/02-beijing.jpg", "title_zh": "北京 · 故宫红墙瑞雪", "title_en": "Beijing · Forbidden City", "tag_zh": "院线 3D", "tag_en": "3D CGI" },
+    { "id": "ref-03", "src": "media/refs/08-hangzhou.jpg", "title_zh": "杭州 · 西湖断桥荷灯", "title_en": "Hangzhou · West Lake", "tag_zh": "青绿水墨", "tag_en": "Ink Wash" },
+    { "id": "ref-04", "src": "media/refs/07-guangzhou.jpg", "title_zh": "广州 · 小蛮腰花城", "title_en": "Guangzhou · Canton Tower", "tag_zh": "岭南潮玩", "tag_en": "Lingnan 3D" },
+    { "id": "ref-05", "src": "media/refs/04-chengdu.jpg", "title_zh": "成都 · 宽窄巷子茶楼", "title_en": "Chengdu · Kuanzhai Alley", "tag_zh": "2D 手绘", "tag_en": "2D Cel" },
+    { "id": "ref-06", "src": "media/refs/03-shanghai.jpg", "title_zh": "上海 · 外滩祥云霓虹", "title_en": "Shanghai · The Bund", "tag_zh": "赛博国潮", "tag_en": "Neon 3D" },
+    { "id": "ref-07", "src": "media/refs/09-harbin.jpg", "title_zh": "哈尔滨 · 冰雪大世界", "title_en": "Harbin · Ice World", "tag_zh": "冰雪琉璃（待拍）", "tag_en": "Ice 3D (Next)" },
+    { "id": "ref-08", "src": "media/refs/05-chongqing.jpg", "title_zh": "重庆 · 洪崖洞驾金龙", "title_en": "Chongqing · Hongyadong", "tag_zh": "灯海史诗（待拍）", "tag_en": "Epic 3D (Next)" },
+    { "id": "ref-09", "src": "media/refs/06-xian.jpg", "title_zh": "西安 · 大唐不夜城大漆", "title_en": "Xi'an · Tang Lacquer", "tag_zh": "红金大漆（待拍）", "tag_en": "Lacquer Art (Next)" }
+  ],
+  "skills": [
+    {
+      "id": "cctv-festive-city-odyssey",
+      "name_zh": "央视国潮多城贺岁风",
+      "name_en": "CCTV Festive City Odyssey",
+      "path": "skills/cctv-festive-city-odyssey/SKILL.md",
+      "summary_zh": "拆解借鉴 → Nano Banana 3 出 2K 定桩图审版 → 首段样片定调 → Flow 拟人防风控分批慢做 → 逐帧排雷 → 1.3× 提速配乐精剪 → 实体包围盒鎏金文字包装。",
+      "summary_en": "Deconstruct → 2K Nano Banana 3 keyframe sign-off → single hero pilot → human-paced Flow I2V batches → frame QA → 1.3x commercial cut + Lyria BGM → pixel-aligned golden typography."
+    }
+  ]
+}
