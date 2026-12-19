@@ -1,129 +1,114 @@
 {
   "brand": {
-    "zh": "风吹影画",
-    "en": "FENGCHUI MOTION",
-    "seal": "风",
-    "tagline_zh": "风吹AI 开源影视风格库与精品短片放映厅——每一支成片，都沉淀为一套可复用的 Agent Skill 制作方法论。",
-    "tagline_en": "Curated AI film styles, festive shorts, and reproducible Agent Skills by FengChui AI.",
+    "name_zh": "风吹AI",
+    "name_en": "FENGCHUI AI",
+    "sub_zh": "AI 影像风格实验室",
+    "sub_en": "AI FILM & SKILL ARCHIVE",
+    "hero_title_zh": "每一支成片，都是一套可复刻的创作技能。",
+    "hero_title_en": "Every finished film, distilled into a reusable Agent Skill.",
+    "hero_desc_zh": "收录风吹AI 原创影视风格成片。点击任意作品进入详情页，查看完整制作过程、定桩原画、单镜素材与标准 SKILL.md。",
+    "hero_desc_en": "Curated AI film works by FengChui AI. Open any piece for its full behind-the-scenes workflow, 2K keyframes, raw clips, and reproducible SKILL.md.",
     "repo": "https://github.com/xtxo/fengchui-motion"
   },
   "categories": [
-    { "id": "all", "zh": "全部", "en": "All" },
-    { "id": "cctv", "zh": "央视国潮", "en": "CCTV Festive" },
-    { "id": "city", "zh": "城市单镜", "en": "City Shots" }
+    { "id": "all", "zh": "全部成片", "en": "All Works" },
+    { "id": "cctv-festive", "zh": "国潮贺岁", "en": "Festive" }
   ],
-  "films": [
+  "works": [
     {
       "id": "golden-lamb-odyssey",
-      "category": "cctv",
-      "category_zh": "央视国潮",
-      "category_en": "CCTV Festive",
+      "number": "01",
+      "category": "cctv-festive",
+      "category_zh": "国潮贺岁",
+      "category_en": "Festive",
+      "year": "2026.12",
       "duration": "00:26",
+      "specs": ["1920×1080 · 30FPS", "Nano Banana 3 + Veo 3.1", "Lyria 3.5 纯器乐", "实体包围盒鎏金包装"],
       "title_zh": "金羊游九州 · 五城贺岁",
       "title_en": "Golden Lamb Odyssey · Five Cities",
-      "desc_zh": "一只红金小福羊一镜穿越北京、杭州、广州、成都与上海五城年味，高燃提速衔接央视鎏金国潮包装。",
-      "desc_en": "A lively crimson-and-gold Year of the Goat lamb dashes seamlessly across Beijing, Hangzhou, Guangzhou, Chengdu, and Shanghai.",
+      "tagline_zh": "央视商业大片级高燃节奏，一镜穿越五城中国年。",
+      "tagline_en": "High-octane CCTV commercial pacing across five iconic Chinese cities in one seamless flow.",
+      "summary_zh": "面向 2027 丁未羊年的原创国潮贺岁短片。通过「先图后片」锁定红金小福羊在 5 种迥异画风下的跨风格一致性，以拟人防风控节奏分批生成 8 秒高清动态，再经 1.25×–1.32× 极速精剪、疾速光闪转场、Lyria 纯器乐配乐与像素级鎏金国潮文字包装成片。",
+      "summary_en": "An original 2027 Year of the Goat festive short. Character consistency is locked across five distinct art styles using 2K Nano Banana 3 keyframes first, animated via human-paced Google Flow I2V batches, then cut at 1.25x–1.32x commercial speed with Lyria orchestral scoring and pixel-aligned golden typography.",
       "video": "media/videos/golden-lamb-odyssey.mp4",
       "poster": "media/posters/golden-lamb-odyssey.jpg",
-      "skill_id": "cctv-festive-city-odyssey",
-      "skill_path": "skills/cctv-festive-city-odyssey/SKILL.md",
-      "featured": true
-    },
-    {
-      "id": "beijing-palace",
-      "category": "city",
-      "category_zh": "城市单镜",
-      "category_en": "City Shot",
-      "duration": "00:08",
-      "title_zh": "北京 · 故宫红墙瑞雪",
-      "title_en": "Beijing · Snowy Forbidden City",
-      "desc_zh": "院线级 3D 流畅动效：小福羊踏雪飞奔红墙飞檐，红绸金星跃过宫门，空翻扎入巨型大红灯笼。",
-      "desc_en": "Theatrical 3D CGI: the agile lamb gallops across sunlit snowy palace walls and leaps into a glowing crimson lantern.",
-      "video": "media/videos/beijing-palace.mp4",
-      "poster": "media/posters/beijing-palace.jpg",
-      "skill_id": "cctv-festive-city-odyssey",
-      "skill_path": "skills/cctv-festive-city-odyssey/SKILL.md"
-    },
-    {
-      "id": "hangzhou-westlake",
-      "category": "city",
-      "category_zh": "城市单镜",
-      "category_en": "City Shot",
-      "duration": "00:08",
-      "title_zh": "杭州 · 西湖断桥锦鲤",
-      "title_en": "Hangzhou · West Lake Koi",
-      "desc_zh": "新中式青绿水墨国画：乘朱红油纸伞轻点金鱼，万鱼夹道穿断桥，漫天桃花雨与金墨破屏而出。",
-      "desc_en": "Neo-Chinese ink wash: riding a scarlet oil-paper umbrella boat beneath Broken Bridge escorted by leaping golden koi.",
-      "video": "media/videos/hangzhou-westlake.mp4",
-      "poster": "media/posters/hangzhou-westlake.jpg",
-      "skill_id": "cctv-festive-city-odyssey",
-      "skill_path": "skills/cctv-festive-city-odyssey/SKILL.md"
-    },
-    {
-      "id": "guangzhou-canton",
-      "category": "city",
-      "category_zh": "城市单镜",
-      "category_en": "City Shot",
-      "duration": "00:08",
-      "title_zh": "广州 · 小蛮腰花城新春",
-      "title_en": "Guangzhou · Flower City Night",
-      "desc_zh": "高饱和岭南花市潮玩 3D：头戴迷你醒狮帽跃过桃花雨与金桔灯市，小蛮腰烟花齐放空翻入灯海。",
-      "desc_en": "Vibrant Lingnan 3D: wearing a mini lion-dance headband, leaping through peach blossoms before sparkling Canton Tower fireworks.",
-      "video": "media/videos/guangzhou-canton.mp4",
-      "poster": "media/posters/guangzhou-canton.jpg",
-      "skill_id": "cctv-festive-city-odyssey",
-      "skill_path": "skills/cctv-festive-city-odyssey/SKILL.md"
-    },
-    {
-      "id": "chengdu-panda",
-      "category": "city",
-      "category_zh": "城市单镜",
-      "category_en": "City Shot",
-      "duration": "00:04",
-      "title_zh": "成都 · 宽窄巷子熊猫烟火",
-      "title_en": "Chengdu · Panda & Teahouse",
-      "desc_zh": "吉卜力 × 新海诚暖彩 2D 手绘：与红围巾大熊猫脆响击掌，叼起金色仙女棒疾驰川西红灯笼飞檐。",
-      "desc_en": "Hand-painted 2D cel animation: high-fiving a red-scarf giant panda and sprinting across lantern-lit Chengdu rooftops.",
-      "video": "media/videos/chengdu-panda.mp4",
-      "poster": "media/posters/chengdu-panda.jpg",
-      "skill_id": "cctv-festive-city-odyssey",
-      "skill_path": "skills/cctv-festive-city-odyssey/SKILL.md"
-    },
-    {
-      "id": "shanghai-bund",
-      "category": "city",
-      "category_zh": "城市单镜",
-      "category_en": "City Shot",
-      "duration": "00:08",
-      "title_zh": "上海 · 外滩祥云霓虹",
-      "title_en": "Shanghai · Neon Bund Drift",
-      "desc_zh": "赛博国潮流光 3D：踩金色祥云疾驰东方明珠与双全息锦鲤，极速冲穿红灯笼隧道爆出彩虹冰晶。",
-      "desc_en": "Neon chinoiserie 3D: surfing a golden cloud hoverboard past the Oriental Pearl Tower and bursting through a red-lantern tunnel.",
-      "video": "media/videos/shanghai-bund.mp4",
-      "poster": "media/posters/shanghai-bund.jpg",
-      "skill_id": "cctv-festive-city-odyssey",
-      "skill_path": "skills/cctv-festive-city-odyssey/SKILL.md"
-    }
-  ],
-  "artworks": [
-    { "id": "ref-01", "src": "media/refs/01-lamb-sheet.jpg", "title_zh": "主角定妆三视图", "title_en": "Hero Character Sheet", "tag_zh": "角色母版", "tag_en": "Character Sheet" },
-    { "id": "ref-02", "src": "media/refs/02-beijing.jpg", "title_zh": "北京 · 故宫红墙瑞雪", "title_en": "Beijing · Forbidden City", "tag_zh": "院线 3D", "tag_en": "3D CGI" },
-    { "id": "ref-03", "src": "media/refs/08-hangzhou.jpg", "title_zh": "杭州 · 西湖断桥荷灯", "title_en": "Hangzhou · West Lake", "tag_zh": "青绿水墨", "tag_en": "Ink Wash" },
-    { "id": "ref-04", "src": "media/refs/07-guangzhou.jpg", "title_zh": "广州 · 小蛮腰花城", "title_en": "Guangzhou · Canton Tower", "tag_zh": "岭南潮玩", "tag_en": "Lingnan 3D" },
-    { "id": "ref-05", "src": "media/refs/04-chengdu.jpg", "title_zh": "成都 · 宽窄巷子茶楼", "title_en": "Chengdu · Kuanzhai Alley", "tag_zh": "2D 手绘", "tag_en": "2D Cel" },
-    { "id": "ref-06", "src": "media/refs/03-shanghai.jpg", "title_zh": "上海 · 外滩祥云霓虹", "title_en": "Shanghai · The Bund", "tag_zh": "赛博国潮", "tag_en": "Neon 3D" },
-    { "id": "ref-07", "src": "media/refs/09-harbin.jpg", "title_zh": "哈尔滨 · 冰雪大世界", "title_en": "Harbin · Ice World", "tag_zh": "冰雪琉璃（待拍）", "tag_en": "Ice 3D (Next)" },
-    { "id": "ref-08", "src": "media/refs/05-chongqing.jpg", "title_zh": "重庆 · 洪崖洞驾金龙", "title_en": "Chongqing · Hongyadong", "tag_zh": "灯海史诗（待拍）", "tag_en": "Epic 3D (Next)" },
-    { "id": "ref-09", "src": "media/refs/06-xian.jpg", "title_zh": "西安 · 大唐不夜城大漆", "title_en": "Xi'an · Tang Lacquer", "tag_zh": "红金大漆（待拍）", "tag_en": "Lacquer Art (Next)" }
-  ],
-  "skills": [
-    {
-      "id": "cctv-festive-city-odyssey",
-      "name_zh": "央视国潮多城贺岁风",
-      "name_en": "CCTV Festive City Odyssey",
-      "path": "skills/cctv-festive-city-odyssey/SKILL.md",
-      "summary_zh": "拆解借鉴 → Nano Banana 3 出 2K 定桩图审版 → 首段样片定调 → Flow 拟人防风控分批慢做 → 逐帧排雷 → 1.3× 提速配乐精剪 → 实体包围盒鎏金文字包装。",
-      "summary_en": "Deconstruct → 2K Nano Banana 3 keyframe sign-off → single hero pilot → human-paced Flow I2V batches → frame QA → 1.3x commercial cut + Lyria BGM → pixel-aligned golden typography."
+      "skill": {
+        "id": "cctv-festive-city-odyssey",
+        "name_zh": "央视国潮多城贺岁风",
+        "name_en": "CCTV Festive City Odyssey",
+        "path": "skills/cctv-festive-city-odyssey/SKILL.md",
+        "quick_prompt_zh": "请按 skills/cctv-festive-city-odyssey/SKILL.md 帮我做一期新主题：【替换你的生肖/主角与城市列表】。严格先用 Nano Banana 3 出 2K 角色定妆图和各城首帧给我审版，再跑 1 条首段样片定调，确认后按拟人慢速防风控节奏分批用 Flow 生成视频，最后 1.3× 提速精剪配纯器乐并做像素级对齐文字包装。",
+        "quick_prompt_en": "Follow skills/cctv-festive-city-odyssey/SKILL.md to produce a new short for [Your Hero & Cities]. Generate 2K Nano Banana 3 keyframes for approval first, run one pilot clip to lock pacing, batch Flow I2V with human-like cooldowns, then assemble at 1.3x speed with pure instrumental scoring and pixel-aligned typography."
+      },
+      "process_steps": [
+        {
+          "step": "01",
+          "title_zh": "拆解借鉴，重构原创",
+          "title_en": "Deconstruct, Never Copy",
+          "desc_zh": "拉片拆解参考片的单萌宠跨画风、物理无缝转场与首尾闭环结构；彻底重构原创主角「红金小福羊」（祥云金角 + 红金刺绣披风 + 金铃铛）与五座中国地标城。",
+          "desc_en": "Analyzed pacing, physical transitions, and looping arcs—then crafted an original crimson-and-gold Year of the Goat lamb and a fresh five-city route."
+        },
+        {
+          "step": "02",
+          "title_zh": "香蕉 3 先出 2K 图审版",
+          "title_en": "2K Keyframe Sign-Off First",
+          "desc_zh": "在 Flow 中用 Nano Banana 3（2K / 16:9 / x1）先生成主角多角度定妆表与 8 大城市定桩原画，人工先选定最灵动的形象与画风，彻底解决跨风格人脸飘移。",
+          "desc_en": "Generated a hero turnaround sheet and 2K city keyframes via Nano Banana 3 first so character appeal and art styles are locked before any video credits are spent."
+        },
+        {
+          "step": "03",
+          "title_zh": "首条样片定调，排除呆板慢动作",
+          "title_en": "Single Pilot Clip Calibration",
+          "desc_zh": "先跑第 1 段北京样片验证动态：实测淘汰会导致抽帧卡顿和木讷感的 stop-motion / 毛毡布偶词，全面切换院线级流畅 3D/高帧 2D + 灵动微表情 + 低机位高速跟拍。",
+          "desc_en": "Tested clip #1 first, replacing stiff stop-motion felt prompts with theatrical fluid 3D/2D animation, lively facial catchlights, and low-angle high-speed tracking."
+        },
+        {
+          "step": "04",
+          "title_zh": "Flow 拟人慢速分批生片（防风控）",
+          "title_en": "Human-Paced Flow Generation",
+          "desc_zh": "在 /animate 中精准绑定每城 2K 首帧仅出 x1；严格遵守每条出完下载后再自然冷却 3.5–4.5 分钟、单批 ≤5 条、满 5 条停 30 分钟以上，全程零风控异常。",
+          "desc_en": "Bound each 2K keyframe in /animate at x1 with natural 3.5–4.5 minute cooldowns between clips and a 5-clip batch cap—zero unusual-activity flags."
+        },
+        {
+          "step": "05",
+          "title_zh": "逐帧验片排雷与瑕疵清理",
+          "title_en": "Frame-by-Frame QA Cleanup",
+          "desc_zh": "逐段验收所有 8 秒原片：精准切除成都后段穿帮、静音广州原片英文旁白、对上海段做 1.25× 偏右上微裁彻底切净边角极小 FPV 字样。",
+          "desc_en": "Inspected every clip frame by frame: trimmed a mid-air morph in Chengdu, muted stray English voiceover in Guangzhou, and applied a 1.25x clean crop on Shanghai."
+        },
+        {
+          "step": "06",
+          "title_zh": "1.3× 央视提速精剪 + 纯器乐配乐",
+          "title_en": "1.3x Commercial Cut & Scoring",
+          "desc_zh": "全片统一 1.25×–1.32× 提速至 26.1 秒黄金商业大片节奏，配合 0.28s 疾速光闪/扩散无缝转场与 Lyria 3.5 定制 138 BPM 国潮交响纯器乐（-14 LUFS）。",
+          "desc_en": "Accelerated all clips to 1.25x–1.32x for 26.1s commercial momentum, joined with 0.28s flash transitions and a 138 BPM Lyria 3.5 orchestral track normalized to -14 LUFS."
+        },
+        {
+          "step": "07",
+          "title_zh": "实体包围盒 0 误差鎏金文字包装",
+          "title_en": "Pixel-Aligned Golden Typography",
+          "desc_zh": "计算每个字与朱砂印章的纯主体 alpha 包围盒（不含阴影），实现开场巨字、5 城左上角地标卡、结尾互动定版与「风吹AI」水印 0 像素误差对齐，1:1 放大复查交付。",
+          "desc_en": "Computed tight glyph alpha bounding boxes for zero-pixel-error alignment across the opening title, city badges, finale card, and FengChui AI watermark, verified at 1:1 zoom."
+        }
+      ],
+      "artworks": [
+        { "src": "media/refs/01-lamb-sheet.jpg", "title_zh": "主角多角度定妆表", "title_en": "Hero Character Sheet", "tag_zh": "角色母版", "tag_en": "Model Sheet" },
+        { "src": "media/refs/02-beijing.jpg", "title_zh": "北京 · 故宫红墙瑞雪", "title_en": "Beijing · Forbidden City", "tag_zh": "院线 3D", "tag_en": "3D CGI" },
+        { "src": "media/refs/08-hangzhou.jpg", "title_zh": "杭州 · 西湖断桥荷灯", "title_en": "Hangzhou · West Lake", "tag_zh": "青绿水墨", "tag_en": "Ink Wash" },
+        { "src": "media/refs/07-guangzhou.jpg", "title_zh": "广州 · 小蛮腰花城", "title_en": "Guangzhou · Canton Tower", "tag_zh": "岭南潮玩", "tag_en": "Lingnan 3D" },
+        { "src": "media/refs/04-chengdu.jpg", "title_zh": "成都 · 宽窄巷子茶楼", "title_en": "Chengdu · Kuanzhai Alley", "tag_zh": "2D 手绘", "tag_en": "2D Cel" },
+        { "src": "media/refs/03-shanghai.jpg", "title_zh": "上海 · 外滩祥云霓虹", "title_en": "Shanghai · The Bund", "tag_zh": "赛博国潮", "tag_en": "Neon 3D" },
+        { "src": "media/refs/09-harbin.jpg", "title_zh": "哈尔滨 · 冰雪大世界", "title_en": "Harbin · Ice World", "tag_zh": "储备原画", "tag_en": "Reserve 2K" },
+        { "src": "media/refs/05-chongqing.jpg", "title_zh": "重庆 · 洪崖洞驾金龙", "title_en": "Chongqing · Hongyadong", "tag_zh": "储备原画", "tag_en": "Reserve 2K" },
+        { "src": "media/refs/06-xian.jpg", "title_zh": "西安 · 大唐不夜城大漆", "title_en": "Xi'an · Tang Lacquer", "tag_zh": "储备原画", "tag_en": "Reserve 2K" }
+      ],
+      "raw_clips": [
+        { "id": "beijing-palace", "title_zh": "01 · 北京 · 故宫红墙瑞雪", "title_en": "01 · Beijing · Palace Wall", "duration": "00:08", "video": "media/videos/beijing-palace.mp4", "poster": "media/posters/beijing-palace.jpg" },
+        { "id": "hangzhou-westlake", "title_zh": "02 · 杭州 · 西湖断桥锦鲤", "title_en": "02 · Hangzhou · West Lake", "duration": "00:08", "video": "media/videos/hangzhou-westlake.mp4", "poster": "media/posters/hangzhou-westlake.jpg" },
+        { "id": "guangzhou-canton", "title_zh": "03 · 广州 · 小蛮腰花城新春", "title_en": "03 · Guangzhou · Flower City", "duration": "00:08", "video": "media/videos/guangzhou-canton.mp4", "poster": "media/posters/guangzhou-canton.jpg" },
+        { "id": "chengdu-panda", "title_zh": "04 · 成都 · 宽窄巷子熊猫", "title_en": "04 · Chengdu · Panda Alley", "duration": "00:04", "video": "media/videos/chengdu-panda.mp4", "poster": "media/posters/chengdu-panda.jpg" },
+        { "id": "shanghai-bund", "title_zh": "05 · 上海 · 外滩祥云霓虹", "title_en": "05 · Shanghai · Neon Bund", "duration": "00:08", "video": "media/videos/shanghai-bund.mp4", "poster": "media/posters/shanghai-bund.jpg" }
+      ]
     }
   ]
 }

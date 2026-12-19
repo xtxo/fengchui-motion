@@ -3,834 +3,1165 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>风吹影画 · FengChui Motion</title>
-  <meta name="description" content="风吹AI 开源影视风格库与精品短片放映厅：每一支成片，都沉淀为一套可复用的 Agent Skill 制作方法论。">
+  <title>风吹AI · 影像风格与 Skill 档案库</title>
+  <meta name="description" content="风吹AI 原创影视风格作品集：首页只展成片，点进每支作品详情页获取完整制作过程、2K 定桩原画、单镜素材与可复用 Agent Skill。">
   <style>
     :root {
-      --paper: #f6f3ec;
-      --paper-card: #fbf9f4;
-      --ink: #172e29;
-      --muted: #586760;
-      --red: #a93220;
-      --gold: #b6842c;
-      --line: #d7d8cc;
-      --shadow: 0 14px 36px rgba(23, 46, 41, 0.08);
+      --bg: #0a0a0c;
+      --bg-elev: #121215;
+      --bg-card: #16161a;
+      --bg-hover: #1d1d22;
+      --border: #25252b;
+      --border-strong: #3a3a44;
+      --fg: #f4f4f6;
+      --fg-muted: #9898a2;
+      --fg-dim: #63636e;
+      --white: #ffffff;
+      --radius: 12px;
+      --container: min(1240px, 92vw);
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font: 16px/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
-    main, header, footer { width: min(1220px, 91%); margin: auto; }
     a, button { color: inherit; text-decoration: none; cursor: pointer; }
-    a:hover, .link-btn:hover { color: var(--red); }
     button { border: 0; background: none; font: inherit; padding: 0; }
-    h1, h2, h3, .logo, .seal, .step-num {
-      font-family: "Songti SC", "Source Han Serif SC", "Noto Serif SC", "STSong", Georgia, serif;
-    }
 
-    /* Header */
-    header {
-      height: 84px;
-      border-bottom: 1px solid var(--line);
+    /* Top Sticky Monochrome Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(10, 10, 12, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      width: var(--container);
+      margin: auto;
+      height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
-    }
-    .logo {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-    .seal {
-      display: grid;
-      place-items: center;
-      border-radius: 5px 3px 6px 3px;
-      background: var(--red);
-      color: #fffaf0;
-      outline: 1px solid var(--paper);
-      outline-offset: -4px;
-      line-height: 1;
-      font-size: 22px;
-      width: 39px;
-      height: 39px;
-      letter-spacing: 0;
-      transform: rotate(-4deg);
-      flex-shrink: 0;
-    }
-    .logo small {
-      font: 600 11px/1.5 system-ui, sans-serif;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    nav {
-      display: flex;
-      align-items: center;
       gap: 20px;
-      font-size: 14px;
     }
-    .pill-btn {
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--paper-card);
-      font-size: 13px;
-      transition: all 0.2s;
-    }
-    .pill-btn:hover {
-      border-color: var(--ink);
-      color: var(--ink);
-    }
-
-    /* Hero Stage */
-    .hero {
-      display: grid;
-      grid-template-columns: 2.15fr 1fr;
-      align-items: center;
-      gap: 4.5%;
-      padding: 40px 0 46px;
-    }
-    .player-wrap {
-      position: relative;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #0d1816;
-      box-shadow: var(--shadow);
-    }
-    video {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      display: block;
-      background: #0d1816;
-    }
-    .eyebrow {
-      font: 600 12px/1.5 system-ui, sans-serif;
-      letter-spacing: 0.16em;
-      color: var(--red);
-      text-transform: uppercase;
-    }
-    h1 {
-      font-size: clamp(30px, 3.2vw, 52px);
-      margin: 0.32em 0 0.28em;
-      line-height: 1.22;
-      text-wrap: balance;
-      letter-spacing: 0.03em;
-    }
-    .hero-desc {
-      margin: 12px 0 24px;
-      color: var(--muted);
-      max-width: 24em;
-      font-size: 15px;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 20px;
-      font-size: 14px;
-    }
-    .action-primary {
-      color: var(--red);
-      font-weight: 600;
-      font-size: 15px;
-      border-bottom: 1.5px solid var(--red);
-      padding-bottom: 3px;
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 12px;
     }
-    .action-skill {
-      padding: 7px 15px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: #fffdf7;
-      font-size: 13px;
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--white);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .brand-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+    }
+    .brand-sub {
+      font-size: 11px;
       font-weight: 500;
-      transition: background 0.2s;
+      letter-spacing: 0.18em;
+      color: var(--fg-dim);
+      text-transform: uppercase;
     }
-    .action-skill:hover {
-      background: var(--red);
-      color: #fff;
-    }
-    .action-dl {
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .action-dl:hover { color: var(--red); }
-
-    /* Section Header */
-    .sec-head {
-      border-top: 1px solid var(--line);
-      padding: 28px 0 20px;
+    .nav {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 22px;
+      font-size: 13.5px;
+      color: var(--fg-muted);
     }
-    h2 {
-      margin: 0;
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-    h2 span {
-      font: 400 14px system-ui, sans-serif;
-      color: var(--muted);
-      margin-left: 10px;
-      letter-spacing: 0;
-    }
-    .filters {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .filters button {
-      padding: 5px 16px;
+    .nav a:hover, .nav button:hover { color: var(--white); }
+    .btn-outline {
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 14px;
-      color: var(--muted);
+      border: 1px solid var(--border-strong);
+      color: var(--fg);
+      font-size: 12.5px;
       transition: all 0.2s;
     }
-    .filters button:hover { color: var(--ink); }
-    .filters button[aria-pressed="true"] {
-      background: var(--ink);
-      color: #fff;
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--bg);
+      border-color: var(--white);
+    }
+    .btn-solid {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--bg);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-solid:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-ghost {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--fg);
+      font-size: 13.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--white);
+      background: var(--bg-hover);
+      color: var(--white);
     }
 
-    /* Film & Artwork Grids */
-    .grid-3 {
+    main {
+      width: var(--container);
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    /* ==================== HOME VIEW (ONLY FINISHED WORKS) ==================== */
+    .masthead {
+      padding: 58px 0 38px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .masthead-kicker {
+      font: 600 11.5px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+      margin-bottom: 14px;
+    }
+    .masthead h1 {
+      margin: 0;
+      font-size: clamp(28px, 3.6vw, 46px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+      max-width: 19em;
+      color: var(--white);
+    }
+    .masthead p {
+      margin: 14px 0 0;
+      color: var(--fg-muted);
+      max-width: 40em;
+      font-size: 15px;
+    }
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--fg-muted);
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { color: var(--white); border-color: var(--border-strong); }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--white);
+      color: var(--bg);
+      border-color: var(--white);
+      font-weight: 600;
+    }
+
+    /* Finished Works Cinema Grid */
+    .works-section { padding: 38px 0 64px; }
+    .works-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 30px 22px;
-      padding-bottom: 24px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
     }
-    .card {
+    .work-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
       text-align: left;
-      display: block;
+      transition: border-color 0.28s, transform 0.28s, background 0.28s;
     }
-    .thumb {
+    .work-card:hover {
+      border-color: #52525e;
+      background: var(--bg-hover);
+      transform: translateY(-3px);
+    }
+    .work-cover {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #101d1a;
-      border-radius: 6px;
+      background: #000;
       overflow: hidden;
     }
-    .thumb img {
+    .work-cover img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s;
     }
-    .card:hover .thumb img { transform: scale(1.045); }
-    .badge-time {
+    .work-card:hover .work-cover img {
+      transform: scale(1.035);
+      filter: brightness(1.06);
+    }
+    .cover-overlay {
       position: absolute;
-      bottom: 10px;
-      right: 10px;
-      color: #fff;
-      background: rgba(15, 24, 26, 0.76);
-      font: 12px/1 monospace;
-      padding: 4px 7px;
-      border-radius: 4px;
-    }
-    .badge-featured {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      color: #fff9e8;
-      background: rgba(169, 50, 32, 0.9);
-      font: 600 11px/1 system-ui, sans-serif;
-      letter-spacing: 0.08em;
-      padding: 5px 9px;
-      border-radius: 4px;
-    }
-    .meta {
-      margin-top: 10px;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10,10,12,0.12) 0%, rgba(10,10,12,0.0) 45%, rgba(10,10,12,0.68) 100%);
       display: flex;
-      align-items: baseline;
+      align-items: center;
+      justify-content: center;
+    }
+    .play-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      transition: transform 0.25s, background 0.25s;
+    }
+    .work-card:hover .play-circle {
+      transform: scale(1.08);
+      background: var(--white);
+      color: var(--bg);
+    }
+    .cover-badges {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
       justify-content: space-between;
-      gap: 10px;
+      align-items: center;
+      pointer-events: none;
     }
-    .meta h3 {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 600;
-      transition: color 0.2s;
+    .chip-dark {
+      background: rgba(10, 10, 12, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      color: var(--fg);
+      font: 500 11.5px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+      padding: 6px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.08em;
     }
-    .meta span {
-      color: var(--muted);
-      font-size: 13px;
-      flex-shrink: 0;
-    }
-    .card[aria-current="true"] .meta h3 { color: var(--red); }
-    .card[aria-current="true"] .thumb {
-      outline: 2px solid var(--red);
-      outline-offset: 2px;
-    }
-
-    /* Workflow & Skills Section */
-    .workflow-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      padding-bottom: 16px;
-    }
-    .step-card {
-      background: var(--paper-card);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 18px 18px 20px;
-    }
-    .step-num {
-      color: var(--red);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      margin-bottom: 6px;
-    }
-    .step-card h3 {
-      margin: 0 0 8px;
-      font-size: 17px;
-      line-height: 1.35;
-    }
-    .step-card p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-    .skill-shelf {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-      margin-top: 12px;
-      padding-bottom: 24px;
-    }
-    .skill-box {
-      background: var(--paper-card);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 22px 24px;
+    .work-info {
+      padding: 22px 24px 24px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
+      flex: 1;
     }
-    .skill-box h3 { margin: 0 0 6px; font-size: 20px; }
-    .skill-box p { margin: 0; font-size: 14px; color: var(--muted); }
-    .skill-code {
-      font: 12.5px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
-      background: #efebe0;
-      color: #2b3c37;
-      padding: 8px 12px;
-      border-radius: 6px;
-      overflow-x: auto;
-    }
-    .skill-btns {
+    .work-meta-row {
       display: flex;
-      gap: 14px;
       align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--fg-dim);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: 0.08em;
+    }
+    .work-info h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.01em;
+    }
+    .work-info p {
+      margin: 0;
+      color: var(--fg-muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .work-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--fg);
+    }
+    .work-footer span.skill-tag {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      color: var(--fg-muted);
+    }
+    .work-footer span.arrow {
+      font-weight: 600;
+      transition: transform 0.2s;
+    }
+    .work-card:hover .work-footer span.arrow { transform: translateX(4px); }
+
+    /* Placeholder card for upcoming styles */
+    .work-card-slot {
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      background: rgba(22, 22, 26, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 32px;
+      min-height: 360px;
+      color: var(--fg-dim);
+    }
+    .work-card-slot .slot-num {
+      font: 600 12px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: 0.2em;
+      margin-bottom: 14px;
+    }
+    .work-card-slot h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--fg-muted);
+      font-weight: 500;
+    }
+    .work-card-slot p {
+      margin: 0;
       font-size: 13.5px;
+      max-width: 24em;
+    }
+
+    /* ==================== WORK DETAIL VIEW ==================== */
+    .detail-view { padding: 28px 0 72px; }
+    .detail-crumb {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--fg-muted);
+      transition: color 0.2s;
+    }
+    .back-btn:hover { color: var(--white); }
+
+    .detail-stage {
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+    .detail-stage video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      background: #000;
+    }
+
+    .detail-header {
+      padding: 30px 0 34px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .detail-header h1 {
+      margin: 8px 0 12px;
+      font-size: clamp(26px, 3vw, 40px);
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.22;
+    }
+    .detail-header p {
+      margin: 0;
+      color: var(--fg-muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .spec-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .spec-chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--fg-muted);
+      font-size: 12.5px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .detail-actions-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .detail-actions-box .box-label {
+      font: 600 11px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: 0.16em;
+      color: var(--fg-dim);
+      text-transform: uppercase;
+    }
+    .detail-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Detail Tabs */
+    .detail-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 28px 0 24px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--fg-muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { color: var(--white); border-color: var(--border-strong); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--white);
+      color: var(--bg);
+      border-color: var(--white);
+      font-weight: 600;
+    }
+    .tab-panel { padding-top: 28px; display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Process Timeline */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .step-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+    .step-badge {
+      font: 600 11.5px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: 0.16em;
+      color: var(--fg-dim);
+      margin-bottom: 8px;
+    }
+    .step-item h3 {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      color: var(--white);
+      font-weight: 600;
+    }
+    .step-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--fg-muted);
+      line-height: 1.65;
+    }
+
+    /* Keyframes & Raw Clips inside Detail Page */
+    .sub-block-title {
+      margin: 34px 0 16px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sub-block-title span {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--fg-dim);
+    }
+    .media-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .mini-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: left;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .mini-card:hover { border-color: #555562; transform: translateY(-2px); }
+    .mini-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+    }
+    .mini-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .mini-meta {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mini-meta strong { font-size: 13.5px; font-weight: 500; color: var(--fg); }
+    .mini-meta span { font-size: 12px; color: var(--fg-dim); flex-shrink: 0; }
+
+    /* Skill Panel inside Detail Page */
+    .prompt-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 22px;
+    }
+    .prompt-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .prompt-box-head strong { font-size: 15px; color: var(--white); }
+    .prompt-quote {
+      margin: 0;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .skill-doc-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .skill-doc-bar {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elev);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .skill-doc-path {
+      font: 13px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+      color: var(--fg-muted);
+    }
+    .skill-doc-pre {
+      margin: 0;
+      padding: 22px 24px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font: 13.5px/1.8 ui-monospace, SFMono-Regular, Consolas, "PingFang SC", monospace;
+      color: #d8d8df;
+      max-height: 640px;
+      overflow-y: auto;
     }
 
     /* Footer */
     footer {
-      margin: 44px auto 0;
-      border-top: 1px solid var(--line);
-      padding: 26px 0 38px;
-      color: var(--muted);
-      font-size: 13.5px;
+      width: var(--container);
+      margin: auto;
+      border-top: 1px solid var(--border);
+      padding: 26px 0 36px;
+      color: var(--fg-dim);
+      font-size: 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
     }
+    footer a:hover { color: var(--white); }
 
-    /* Modals (Skill Reader & Lightbox) */
-    .modal-backdrop {
+    /* Modal Lightbox (for 2K Artworks & Raw Clip Preview) */
+    .modal {
       position: fixed;
       inset: 0;
-      background: rgba(15, 25, 23, 0.72);
-      backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 999;
       padding: 24px;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-panel {
-      background: var(--paper);
-      color: var(--ink);
-      width: min(880px, 96vw);
-      max-height: 88vh;
-      border-radius: 10px;
-      overflow: hidden;
+    .modal.open { display: flex; }
+    .modal-inner {
+      width: min(1080px, 94vw);
+      max-height: 90vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+      align-items: center;
+      gap: 14px;
     }
-    .modal-bar {
-      padding: 16px 22px;
-      border-bottom: 1px solid var(--line);
+    .modal-inner img, .modal-inner video {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #000;
+      display: block;
+    }
+    .modal-cap {
+      color: var(--fg-muted);
+      font-size: 14px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--paper-card);
-    }
-    .modal-bar strong {
-      font-family: "Songti SC", "Source Han Serif SC", serif;
-      font-size: 18px;
-    }
-    .modal-bar-actions { display: flex; gap: 10px; align-items: center; }
-    .modal-body {
-      padding: 22px 26px;
-      overflow-y: auto;
-      font-size: 14.5px;
-      line-height: 1.75;
-    }
-    .modal-body pre {
-      white-space: pre-wrap;
-      word-break: break-word;
-      font: 13.5px/1.75 ui-monospace, SFMono-Regular, Consolas, "PingFang SC", monospace;
-      background: var(--paper-card);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 18px;
-      margin: 0;
-    }
-    .lightbox-panel {
-      max-width: 92vw;
-      max-height: 90vh;
-      text-align: center;
-    }
-    .lightbox-panel img {
-      max-width: 100%;
-      max-height: 80vh;
-      border-radius: 8px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-      display: block;
-      margin: auto;
-    }
-    .lightbox-cap {
-      color: #f6f3ec;
-      margin-top: 12px;
-      font-size: 15px;
-      letter-spacing: 0.05em;
+      gap: 16px;
     }
 
+    .hidden { display: none !important; }
+
     @media (max-width: 960px) {
-      .hero { grid-template-columns: 1fr; gap: 22px; padding: 24px 0 32px; }
-      .hero-desc { max-width: none; margin: 10px 0 18px; }
-      .grid-3 { grid-template-columns: repeat(2, 1fr); gap: 22px 14px; }
-      .workflow-grid { grid-template-columns: repeat(2, 1fr); }
-      .skill-shelf { grid-template-columns: 1fr; }
-      .logo small { display: none; }
+      .works-grid, .detail-header, .steps-grid { grid-template-columns: 1fr; }
+      .media-grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .brand-sub { display: none; }
     }
     @media (max-width: 580px) {
-      header { height: 68px; }
-      .logo { font-size: 20px; gap: 8px; }
-      .seal { width: 34px; height: 34px; font-size: 19px; }
-      nav { gap: 12px; font-size: 13px; }
-      .workflow-grid { grid-template-columns: 1fr; }
-      .meta h3 { font-size: 15.5px; }
-      .meta span { display: none; }
+      .topbar-inner { height: 62px; }
+      .masthead { padding: 36px 0 26px; }
+      .media-grid-3 { grid-template-columns: 1fr; }
+      .nav { gap: 12px; font-size: 13px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <a class="logo" href="#top">
-      <span class="seal">风</span>
-      <span id="brandTitle">风吹影画</span>
-      <small>FENGCHUI MOTION</small>
-    </a>
-    <nav>
-      <a href="#workflow" data-i18n="navGuide">制作方法与 Skill</a>
-      <a href="#artworks" data-i18n="navRefs">2K 定桩原画</a>
-      <button id="langToggle" class="pill-btn" type="button">English</button>
-      <a id="repoLink" href="https://github.com/xtxo/fengchui-motion" target="_blank" rel="noopener">GitHub ↗</a>
-    </nav>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/">
+        <span class="brand-mark" aria-hidden="true">
+          <!-- 原创纯黑白「风刃胶片光轨」几何标识 -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M3 8.5C7.2 8.5 11.2 6.2 15.8 6.2C18.4 6.2 20.4 7.1 21 8.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M3 13.5C8.5 13.5 13 10.6 19.5 10.6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M6.5 18.2C10.5 18.2 13.8 16 17.5 16" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+            <circle cx="19.5" cy="15.8" r="1.8" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" id="brandName">风吹AI</span>
+          <span class="brand-sub" id="brandSub">AI FILM &amp; SKILL ARCHIVE</span>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="#/" data-i18n="navWorks">全部成片</a>
+        <a id="repoTopLink" href="https://github.com/xtxo/fengchui-motion" target="_blank" rel="noopener">GitHub ↗</a>
+        <button id="langBtn" class="btn-outline" type="button">EN</button>
+      </nav>
+    </div>
   </header>
 
-  <main id="top">
-    <!-- 主放映台 -->
-    <section class="hero">
-      <div class="player-wrap">
-        <video id="heroVideo" controls playsinline preload="metadata"></video>
+  <main>
+    <!-- 视图 1：极简黑白灰首页（只展成片） -->
+    <section id="homeView">
+      <div class="masthead">
+        <div>
+          <div class="masthead-kicker" id="kickerText">FENGCHUI AI · STUDIO ARCHIVE</div>
+          <h1 id="heroHeading"></h1>
+          <p id="heroSub"></p>
+        </div>
+        <div class="filter-bar" id="filterBar"></div>
       </div>
-      <div>
-        <div class="eyebrow" id="heroEyebrow">央视国潮 · 00:26</div>
-        <h1 id="heroTitle">金羊游九州 · 五城贺岁</h1>
-        <p class="hero-desc" id="heroDesc"></p>
-        <div class="actions">
-          <button id="playBtn" class="action-primary" type="button">▶ <span data-i18n="playFull">播放全片</span></button>
-          <button id="openSkillBtn" class="action-skill" type="button" data-i18n="viewSkill">查看风格 Skill</button>
-          <a id="downloadBtn" class="action-dl" href="#" download><span data-i18n="downloadMp4">下载 MP4</span> ↓</a>
+
+      <div class="works-section">
+        <div class="works-grid" id="worksGrid"></div>
+      </div>
+    </section>
+
+    <!-- 视图 2：作品沉浸式详情页（成片 + 制作过程 + 2K原画 + 单镜素材 + 可复用 Skill） -->
+    <section id="detailView" class="detail-view hidden">
+      <div class="detail-crumb">
+        <a class="back-btn" href="#/">← <span data-i18n="backHome">返回全部成片</span></a>
+        <div class="spec-chip" id="detailNumberBadge">NO.01</div>
+      </div>
+
+      <div class="detail-stage">
+        <video id="detailVideo" controls playsinline preload="metadata"></video>
+      </div>
+
+      <div class="detail-header">
+        <div>
+          <div class="masthead-kicker" id="detailMetaLine"></div>
+          <h1 id="detailTitle"></h1>
+          <p id="detailSummary"></p>
+          <div class="spec-list" id="detailSpecs"></div>
+        </div>
+        <div class="detail-actions-box">
+          <div class="box-label" data-i18n="boxActionLabel">成片与同款技能</div>
+          <div class="detail-actions-row">
+            <button id="detailPlayBtn" class="btn-solid" type="button">▶ <span data-i18n="playFilm">播放成片</span></button>
+            <button id="jumpSkillBtn" class="btn-ghost" type="button" data-i18n="jumpSkill">获取制作 Skill</button>
+            <a id="detailDownloadBtn" class="btn-ghost" href="#" download><span data-i18n="dlMp4">下载 MP4</span> ↓</a>
+          </div>
+          <div style="font-size:12.5px;color:var(--fg-dim);line-height:1.6;" data-i18n="boxHint">
+            下方完整公开本片的制作流程、先图后片 2K 定桩原画、单镜原始片段与可直接交给 AI Agent 复刻的 SKILL.md。
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- 短片集 -->
-    <section id="films">
-      <div class="sec-head">
-        <h2><span data-i18n="secFilms">短片集</span><span id="filmCount"></span></h2>
-        <div class="filters" id="filters"></div>
-      </div>
-      <div class="grid-3" id="filmGrid"></div>
-    </section>
-
-    <!-- 2K 定桩原画画廊 -->
-    <section id="artworks">
-      <div class="sec-head">
-        <h2><span data-i18n="secArtworks">先图后片 · 2K 定桩原画</span><span id="artCount"></span></h2>
-      </div>
-      <div class="grid-3" id="artGrid"></div>
-    </section>
-
-    <!-- 制作方法论与风格 Skill 沉淀 -->
-    <section id="workflow">
-      <div class="sec-head">
-        <h2><span data-i18n="secWorkflow">风吹AI 工业化制作方法 & 风格 Skill</span><span data-i18n="secWorkflowSub">每一支成片，都沉淀为可复用技能</span></h2>
+      <div class="detail-tabs" role="tablist">
+        <button class="tab-btn" role="tab" data-tab="process" aria-selected="true" data-i18n="tabProcess">制作过程与素材</button>
+        <button class="tab-btn" role="tab" data-tab="skill" aria-selected="false" data-i18n="tabSkill">同款 Agent Skill（可直接复刻）</button>
       </div>
 
-      <div class="workflow-grid" id="workflowSteps"></div>
+      <!-- Tab A: 制作过程 + 定桩原画 + 原始单镜 -->
+      <div id="panelProcess" class="tab-panel active">
+        <div class="steps-grid" id="detailSteps"></div>
 
-      <div class="skill-shelf" id="skillShelf"></div>
+        <div class="sub-block-title">
+          <strong data-i18n="subArtworks">先图后片 · 2K 定桩原画（点击放大）</strong>
+          <span id="artCountLabel"></span>
+        </div>
+        <div class="media-grid-3" id="detailArtworks"></div>
+
+        <div class="sub-block-title">
+          <strong data-i18n="subRawClips">合片前 · 分段单镜视频（点击预览）</strong>
+          <span id="clipCountLabel"></span>
+        </div>
+        <div class="media-grid-3" id="detailRawClips"></div>
+      </div>
+
+      <!-- Tab B: 可复用 Agent Skill -->
+      <div id="panelSkill" class="tab-panel">
+        <div class="prompt-box">
+          <div class="prompt-box-head">
+            <strong data-i18n="quickPromptTitle">一句话触发同款制作（复制发给你的 AI Agent）</strong>
+            <button id="copyPromptBtn" class="btn-outline" type="button" data-i18n="copyBtn">复制口令</button>
+          </div>
+          <p class="prompt-quote" id="detailQuickPrompt"></p>
+        </div>
+
+        <div class="skill-doc-wrap">
+          <div class="skill-doc-bar">
+            <span class="skill-doc-path" id="detailSkillPath">skills/.../SKILL.md</span>
+            <div style="display:flex;gap:10px;align-items:center;">
+              <button id="copySkillBtn" class="btn-outline" type="button" data-i18n="copySkillDoc">复制完整 SKILL.md</button>
+              <a id="githubSkillLink" class="btn-outline" href="#" target="_blank" rel="noopener">GitHub 原文件 ↗</a>
+            </div>
+          </div>
+          <pre class="skill-doc-pre" id="detailSkillContent">Loading...</pre>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    <div><strong id="footerBrand">风吹AI · 风吹影画</strong> — <span data-i18n="footerNote">AI 生成视频与配乐 · 风格库与 Agent Skill 持续更新</span></div>
-    <div>
-      <a href="https://github.com/xtxo/fengchui-motion/tree/main/skills" target="_blank" rel="noopener">skills/ ↗</a>
-    </div>
+    <div><strong>风吹AI · FENGCHUI STUDIO</strong> — <span data-i18n="footerDesc">开源影视风格作品集与 Agent Skill 档案馆</span></div>
+    <div><a href="https://github.com/xtxo/fengchui-motion/tree/main/skills" target="_blank" rel="noopener">skills/ ↗</a></div>
   </footer>
 
-  <!-- Skill Markdown 阅读弹窗 -->
-  <div class="modal-backdrop" id="skillModal" role="dialog" aria-modal="true">
-    <div class="modal-panel">
-      <div class="modal-bar">
-        <strong id="skillModalTitle">SKILL.md</strong>
-        <div class="modal-bar-actions">
-          <button id="copySkillBtn" class="pill-btn" type="button" data-i18n="copySkill">复制全部 Skill</button>
-          <a id="rawSkillLink" class="pill-btn" href="#" target="_blank" rel="noopener">GitHub ↗</a>
-          <button id="closeSkillBtn" class="pill-btn" type="button">✕</button>
-        </div>
-      </div>
-      <div class="modal-body">
-        <pre id="skillModalContent">Loading...</pre>
-      </div>
-    </div>
-  </div>
-
-  <!-- 原画灯箱弹窗 -->
-  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true">
-    <div class="lightbox-panel">
-      <img id="lightboxImg" src="" alt="">
-      <div class="lightbox-cap" id="lightboxCap"></div>
-    </div>
+  <!-- 灯箱预览（2K 原画或单镜视频） -->
+  <div id="mediaModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-inner" id="mediaModalInner"></div>
   </div>
 
   <script>
     const I18N = {
       zh: {
-        navGuide: "制作方法与 Skill",
-        navRefs: "2K 定桩原画",
-        langBtn: "English",
-        playFull: "播放全片",
-        viewSkill: "查看制作 Skill",
-        downloadMp4: "下载 MP4",
-        secFilms: "短片集",
-        secArtworks: "先图后片 · 2K 定桩原画",
-        secWorkflow: "风吹AI 制作方法 & 风格 Skill 库",
-        secWorkflowSub: "每一支新风格，都总结成标准 SKILL.md 供 AI 直接复用",
-        footerNote: "AI 视频风格作品集与开源 Agent Skill 持续更新",
-        copySkill: "复制全部 Skill",
+        navWorks: "全部成片",
+        langBtn: "EN",
+        backHome: "返回全部成片",
+        enterDetail: "详情与 Skill →",
+        slotTitle: "下一支原创风格筹备中",
+        slotDesc: "每完成一支全新 AI 短片，成片自动收录于此，点进即可查看完整制作过程与可复用 Skill。",
+        boxActionLabel: "成片与同款技能",
+        playFilm: "播放成片",
+        jumpSkill: "获取制作 Skill",
+        dlMp4: "下载 MP4",
+        boxHint: "下方完整公开本片的制作流程、先图后片 2K 定桩原画、单镜原始片段与可直接交给 AI Agent 复刻的 SKILL.md。",
+        tabProcess: "制作过程与素材",
+        tabSkill: "同款 Agent Skill（可直接复刻）",
+        subArtworks: "先图后片 · 2K 定桩原画（点击放大）",
+        subRawClips: "合片前 · 分段单镜视频（点击预览）",
+        quickPromptTitle: "一句话触发同款制作（复制发给你的 AI Agent）",
+        copyBtn: "复制口令",
+        copySkillDoc: "复制完整 SKILL.md",
         copied: "已复制 ✓",
-        featuredBadge: "精选成片",
-        unitFilm: "支",
-        unitArt: "张",
-        openSkillDoc: "在线阅读 SKILL.md →",
-        steps: [
-          { n: "STEP 01", t: "拆解借鉴，绝不照抄", d: "逐秒拆解参考片节奏、无缝转场与情绪曲线，只学做法，原创重构全新主角、城市主题与差异化多画风。" },
-          { n: "STEP 02", t: "香蕉 3 先出 2K 图审定", d: "未定图不开视频！先用 Nano Banana 3 生成多角度角色设定表与各城 2K 首帧定桩图，老板先挑颜值与画风。" },
-          { n: "STEP 03", t: "首段样片定调防呆板", d: "先只跑第 1 段样片验收速度与灵动度：避开定格/毛毡呆板词与 FPV 等易生杂字缩写，锁定院线流畅动效。" },
-          { n: "STEP 04", t: "Flow 拟人慢速分批生片", d: "严格像真人一样操作：绑定 2K 首帧仅出 x1，每条出完自然冷却 3.5–4.5 分钟，单批 ≤5 条后停 30 分钟防风控。" },
-          { n: "STEP 05", t: "逐帧排雷与瑕疵清理", d: "每段必逐帧验收，提前标记半空穿帮、误入旁白人声与边角小字，后期精剪彻底裁净静音。" },
-          { n: "STEP 06", t: "央视高燃提速 + 纯乐混音", d: "全片统一 1.25×–1.32× 动感提速，叠加光闪无缝转场与 Lyria 3.5 国潮交响纯器乐，响度标准化至 -14 LUFS。" },
-          { n: "STEP 07", t: "实体包围盒鎏金包装", d: "按纯字形实体包围盒 0 误差排版开场巨字、朱砂印章城市地标卡与结尾互动定版，1:1 放大特写验完交付。" },
-          { n: "STEP 08", t: "沉淀为可复用 Skill", d: "将跑通的提示词模板、避坑清单与节奏参数写入 skills/<风格>/SKILL.md，下次一句话直接复刻同款。" }
-        ]
+        footerDesc: "开源影视风格作品集与 Agent Skill 档案馆",
+        unitArt: "张 2K 原画",
+        unitClip: "段单镜素材",
+        closeModal: "关闭 (ESC)"
       },
       en: {
-        navGuide: "Workflow & Skills",
-        navRefs: "2K Keyframes",
+        navWorks: "Works",
         langBtn: "中文",
-        playFull: "Play Film",
-        viewSkill: "View Skill",
-        downloadMp4: "Download MP4",
-        secFilms: "Short Films",
-        secArtworks: "2K Keyframe Gallery (Image First)",
-        secWorkflow: "Workflow & Reusable Agent Skills",
-        secWorkflowSub: "Every film style is distilled into a standard SKILL.md",
-        footerNote: "Open-source AI film showcase & Agent Skill library",
-        copySkill: "Copy SKILL.md",
+        backHome: "All Works",
+        enterDetail: "Details & Skill →",
+        slotTitle: "Next Style In Production",
+        slotDesc: "Every new AI short will appear here with its own behind-the-scenes breakdown and reusable SKILL.md.",
+        boxActionLabel: "FILM & REUSABLE SKILL",
+        playFilm: "Play Film",
+        jumpSkill: "Get Agent Skill",
+        dlMp4: "Download MP4",
+        boxHint: "Explore the full step-by-step workflow, 2K keyframes, raw single-shot clips, and copyable SKILL.md below.",
+        tabProcess: "Making-Of & Assets",
+        tabSkill: "Agent Skill (Reproduce)",
+        subArtworks: "Image First · 2K Keyframes (Click to Zoom)",
+        subRawClips: "Raw Single-Shot Clips Before Final Cut",
+        quickPromptTitle: "One-Line Trigger Prompt for Your AI Agent",
+        copyBtn: "Copy Prompt",
+        copySkillDoc: "Copy Full SKILL.md",
         copied: "Copied ✓",
-        featuredBadge: "Featured",
-        unitFilm: "films",
-        unitArt: "frames",
-        openSkillDoc: "Read SKILL.md →",
-        steps: [
-          { n: "STEP 01", t: "Deconstruct, Never Copy", d: "Analyze pacing, physical transitions, and arcs—then build an original hero, new theme, and fresh multi-style palette." },
-          { n: "STEP 02", t: "2K Keyframe Sign-Off First", d: "Generate a character sheet and 2K scene anchors with Nano Banana 3 first so every visual is approved before video." },
-          { n: "STEP 03", t: "One Pilot Clip Sets the Bar", d: "Run only clip #1 first to verify lively expressions and high-speed fluid motion (avoid stop-motion stiffness or stray abbreviations)." },
-          { n: "STEP 04", t: "Human-Paced Flow Batches", d: "Bind 2K start frames at x1, wait 3.5–4.5 min naturally between clips, max 5 clips per batch with a 30+ min cooldown." },
-          { n: "STEP 05", t: "Frame-by-Frame QA", d: "Inspect every generated clip to flag morph glitches, unwanted voiceover, or edge artifacts before assembly." },
-          { n: "STEP 06", t: "High-Energy Commercial Cut", d: "Speed up 1.25x–1.32x for CCTV-style momentum, add flash transitions, and score with pure instrumental Lyria 3.5 music." },
-          { n: "STEP 07", t: "Pixel-Aligned Title Packaging", d: "Compute tight glyph alpha bounding boxes for zero-pixel-error titles, cinnabar seals, and city badges verified at 1:1 zoom." },
-          { n: "STEP 08", t: "Package as Agent Skill", d: "Document prompts, guardrails, and exact parameters into skills/<style>/SKILL.md for instant reuse on future projects." }
-        ]
+        footerDesc: "Open-source AI film archive & Agent Skill library",
+        unitArt: "keyframes",
+        unitClip: "raw clips",
+        closeModal: "Close (ESC)"
       }
     };
 
     let catalog = null;
     let lang = "zh";
     let currentCategory = "all";
-    let currentFilmId = null;
-    let currentSkillText = "";
+    let currentWork = null;
+    let loadedSkillText = "";
+    const skillCache = {};
 
     const $ = (id) => document.getElementById(id);
 
-    function applyI18n() {
+    function applyStaticI18n() {
       const t = I18N[lang];
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const k = el.getAttribute("data-i18n");
         if (t[k]) el.textContent = t[k];
       });
-      $("langToggle").textContent = t.langBtn;
-      $("brandTitle").textContent = lang === "zh" ? catalog.brand.zh : catalog.brand.en;
-      $("footerBrand").textContent = lang === "zh" ? "风吹AI · 风吹影画" : "FengChui AI · Motion";
-      renderWorkflow();
-      renderFilters();
-      renderFilms();
-      renderArtworks();
-      renderSkills();
-      if (currentFilmId) {
-        const f = catalog.films.find((x) => x.id === currentFilmId) || catalog.films[0];
-        selectFilm(f, false);
-      }
+      $("langBtn").textContent = t.langBtn;
+      $("brandName").textContent = lang === "zh" ? catalog.brand.name_zh : catalog.brand.name_en;
+      $("brandSub").textContent = lang === "zh" ? catalog.brand.sub_zh : catalog.brand.sub_en;
+      $("heroHeading").textContent = lang === "zh" ? catalog.brand.hero_title_zh : catalog.brand.hero_title_en;
+      $("heroSub").textContent = lang === "zh" ? catalog.brand.hero_desc_zh : catalog.brand.hero_desc_en;
     }
 
-    function selectFilm(film, autoPlay = false) {
-      currentFilmId = film.id;
-      const v = $("heroVideo");
-      const sameSrc = v.getAttribute("data-id") === film.id;
-      if (!sameSrc) {
-        v.setAttribute("data-id", film.id);
-        v.poster = film.poster;
-        v.src = film.video;
+    function renderHome() {
+      const t = I18N[lang];
+      // Filters
+      const fb = $("filterBar");
+      fb.innerHTML = "";
+      catalog.categories.forEach((c) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "filter-btn";
+        b.textContent = lang === "zh" ? c.zh : c.en;
+        b.setAttribute("aria-pressed", c.id === currentCategory ? "true" : "false");
+        b.onclick = () => { currentCategory = c.id; renderHome(); };
+        fb.appendChild(b);
+      });
+
+      // Works Grid (ONLY finished films!)
+      const grid = $("worksGrid");
+      const list = currentCategory === "all"
+        ? catalog.works
+        : catalog.works.filter((w) => w.category === currentCategory);
+      grid.innerHTML = "";
+
+      list.forEach((w) => {
+        const card = document.createElement("a");
+        card.className = "work-card";
+        card.href = `#work/${w.id}`;
+        const title = lang === "zh" ? w.title_zh : w.title_en;
+        const tag = lang === "zh" ? w.tagline_zh : w.tagline_en;
+        const cat = lang === "zh" ? w.category_zh : w.category_en;
+        card.innerHTML = `
+          <div class="work-cover">
+            <img src="${w.poster}" alt="${title}">
+            <div class="cover-overlay">
+              <div class="play-circle" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+            <div class="cover-badges">
+              <span class="chip-dark">NO.${w.number} · ${cat}</span>
+              <span class="chip-dark">${w.duration}</span>
+            </div>
+          </div>
+          <div class="work-info">
+            <div class="work-meta-row">
+              <span>${w.year}</span>
+              <span>${w.specs[0]}</span>
+            </div>
+            <h2>${title}</h2>
+            <p>${tag}</p>
+            <div class="work-footer">
+              <span class="skill-tag">SKILL / ${w.skill.id}</span>
+              <span class="arrow">${t.enterDetail}</span>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Keep grid visually balanced with an understated monochrome "Next" slot
+      const nextNum = String(catalog.works.length + 1).padStart(2, "0");
+      const slot = document.createElement("div");
+      slot.className = "work-card-slot";
+      slot.innerHTML = `
+        <div class="slot-num">NO.${nextNum} · COMING NEXT</div>
+        <h3>${t.slotTitle}</h3>
+        <p>${t.slotDesc}</p>
+      `;
+      grid.appendChild(slot);
+    }
+
+    async function renderDetail(work) {
+      currentWork = work;
+      const t = I18N[lang];
+      const title = lang === "zh" ? work.title_zh : work.title_en;
+      const cat = lang === "zh" ? work.category_zh : work.category_en;
+
+      $("detailNumberBadge").textContent = `NO.${work.number} · ${cat} · ${work.duration}`;
+      $("detailMetaLine").textContent = `${work.year} · SKILL / ${work.skill.id}`;
+      $("detailTitle").textContent = title;
+      $("detailSummary").textContent = lang === "zh" ? work.summary_zh : work.summary_en;
+      $("detailSpecs").innerHTML = work.specs.map((s) => `<span class="spec-chip">${s}</span>`).join("");
+
+      const v = $("detailVideo");
+      if (v.getAttribute("data-id") !== work.id) {
+        v.setAttribute("data-id", work.id);
+        v.poster = work.poster;
+        v.src = work.video;
         v.load();
       }
-      const catLabel = lang === "zh" ? film.category_zh : film.category_en;
-      $("heroEyebrow").textContent = `${lang === "zh" ? "短片放映" : "NOW PLAYING"} / ${catLabel} · ${film.duration}`;
-      $("heroTitle").textContent = lang === "zh" ? film.title_zh : film.title_en;
-      $("heroDesc").textContent = lang === "zh" ? film.desc_zh : film.desc_en;
-      $("downloadBtn").href = film.video;
-      $("downloadBtn").setAttribute("download", `${film.id}.mp4`);
-      $("openSkillBtn").onclick = () => openSkillModal(film.skill_path, film.skill_id);
+      $("detailDownloadBtn").href = work.video;
+      $("detailDownloadBtn").setAttribute("download", `${work.id}.mp4`);
 
-      document.querySelectorAll("#filmGrid .card").forEach((c) => {
-        c.setAttribute("aria-current", c.dataset.id === film.id ? "true" : "false");
-      });
-
-      if (location.hash !== `#${film.id}`) {
-        history.replaceState(null, "", `#${film.id}`);
-      }
-      if (autoPlay) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        v.play().catch(() => {});
-      }
-    }
-
-    function renderFilters() {
-      const box = $("filters");
-      box.innerHTML = "";
-      catalog.categories.forEach((c) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = lang === "zh" ? c.zh : c.en;
-        btn.setAttribute("aria-pressed", c.id === currentCategory ? "true" : "false");
-        btn.onclick = () => {
-          currentCategory = c.id;
-          renderFilters();
-          renderFilms();
-        };
-        box.appendChild(btn);
-      });
-    }
-
-    function renderFilms() {
-      const grid = $("filmGrid");
-      const list = currentCategory === "all"
-        ? catalog.films
-        : catalog.films.filter((f) => f.category === currentCategory);
-      $("filmCount").textContent = `${list.length} ${I18N[lang].unitFilm}`;
-      grid.innerHTML = "";
-      list.forEach((f) => {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "card";
-        card.dataset.id = f.id;
-        card.setAttribute("aria-current", f.id === currentFilmId ? "true" : "false");
-        card.innerHTML = `
-          <div class="thumb">
-            <img src="${f.poster}" alt="${lang === "zh" ? f.title_zh : f.title_en}" loading="lazy">
-            ${f.featured ? `<span class="badge-featured">${I18N[lang].featuredBadge}</span>` : ""}
-            <span class="badge-time">${f.duration}</span>
-          </div>
-          <div class="meta">
-            <h3>${lang === "zh" ? f.title_zh : f.title_en}</h3>
-            <span>${lang === "zh" ? f.category_zh : f.category_en}</span>
-          </div>
-        `;
-        card.onclick = () => selectFilm(f, true);
-        grid.appendChild(card);
-      });
-    }
-
-    function renderArtworks() {
-      const grid = $("artGrid");
-      $("artCount").textContent = `${catalog.artworks.length} ${I18N[lang].unitArt}`;
-      grid.innerHTML = "";
-      catalog.artworks.forEach((a) => {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "card";
-        const title = lang === "zh" ? a.title_zh : a.title_en;
-        const tag = lang === "zh" ? a.tag_zh : a.tag_en;
-        card.innerHTML = `
-          <div class="thumb">
-            <img src="${a.src}" alt="${title}" loading="lazy">
-          </div>
-          <div class="meta">
-            <h3>${title}</h3>
-            <span>${tag}</span>
-          </div>
-        `;
-        card.onclick = () => {
-          $("lightboxImg").src = a.src;
-          $("lightboxCap").textContent = `${title} · ${tag}`;
-          $("lightboxModal").classList.add("open");
-        };
-        grid.appendChild(card);
-      });
-    }
-
-    function renderWorkflow() {
-      const box = $("workflowSteps");
-      box.innerHTML = I18N[lang].steps.map((s) => `
-        <div class="step-card">
-          <div class="step-num">${s.n}</div>
-          <h3>${s.t}</h3>
-          <p>${s.d}</p>
+      // Process steps
+      $("detailSteps").innerHTML = work.process_steps.map((s) => `
+        <div class="step-item">
+          <div class="step-badge">STEP ${s.step}</div>
+          <h3>${lang === "zh" ? s.title_zh : s.title_en}</h3>
+          <p>${lang === "zh" ? s.desc_zh : s.desc_en}</p>
         </div>
       `).join("");
+
+      // 2K Artworks
+      $("artCountLabel").textContent = `${work.artworks.length} ${t.unitArt}`;
+      const artBox = $("detailArtworks");
+      artBox.innerHTML = "";
+      work.artworks.forEach((a) => {
+        const at = lang === "zh" ? a.title_zh : a.title_en;
+        const ag = lang === "zh" ? a.tag_zh : a.tag_en;
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "mini-card";
+        el.innerHTML = `
+          <div class="mini-thumb"><img src="${a.src}" alt="${at}" loading="lazy"></div>
+          <div class="mini-meta"><strong>${at}</strong><span>${ag}</span></div>
+        `;
+        el.onclick = () => openImageModal(a.src, `${at} · ${ag}`);
+        artBox.appendChild(el);
+      });
+
+      // Raw Clips
+      $("clipCountLabel").textContent = `${work.raw_clips.length} ${t.unitClip}`;
+      const clipBox = $("detailRawClips");
+      clipBox.innerHTML = "";
+      work.raw_clips.forEach((c) => {
+        const ct = lang === "zh" ? c.title_zh : c.title_en;
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "mini-card";
+        el.innerHTML = `
+          <div class="mini-thumb">
+            <img src="${c.poster}" alt="${ct}" loading="lazy">
+            <div class="cover-badges"><span></span><span class="chip-dark">${c.duration}</span></div>
+          </div>
+          <div class="mini-meta"><strong>${ct}</strong><span>▶</span></div>
+        `;
+        el.onclick = () => openVideoModal(c.video, c.poster, ct);
+        clipBox.appendChild(el);
+      });
+
+      // Skill panel
+      $("detailQuickPrompt").textContent = lang === "zh" ? work.skill.quick_prompt_zh : work.skill.quick_prompt_en;
+      $("detailSkillPath").textContent = work.skill.path;
+      $("githubSkillLink").href = `${catalog.brand.repo}/blob/main/${work.skill.path}`;
+
+      if (skillCache[work.skill.path]) {
+        loadedSkillText = skillCache[work.skill.path];
+        $("detailSkillContent").textContent = loadedSkillText;
+      } else {
+        $("detailSkillContent").textContent = "Loading SKILL.md ...";
+        try {
+          const r = await fetch(work.skill.path);
+          loadedSkillText = await r.text();
+          skillCache[work.skill.path] = loadedSkillText;
+          $("detailSkillContent").textContent = loadedSkillText;
+        } catch {
+          $("detailSkillContent").textContent = `无法读取 ${work.skill.path}，请点击右上角 GitHub 原文件查看。`;
+        }
+      }
     }
 
-    function renderSkills() {
-      const shelf = $("skillShelf");
-      shelf.innerHTML = catalog.skills.map((sk) => `
-        <div class="skill-box">
-          <div>
-            <h3>${lang === "zh" ? sk.name_zh : sk.name_en}</h3>
-            <p>${lang === "zh" ? sk.summary_zh : sk.summary_en}</p>
-          </div>
-          <div class="skill-code">${sk.path}</div>
-          <div class="skill-btns">
-            <button type="button" class="action-skill" data-skill-path="${sk.path}" data-skill-id="${sk.id}">${I18N[lang].openSkillDoc}</button>
-            <a class="action-dl" href="${catalog.brand.repo}/blob/main/${sk.path}" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </div>
-      `).join("") + `
-        <div class="skill-box" style="border-style:dashed;">
-          <div>
-            <h3>${lang === "zh" ? "＋ 持续扩展更多风吹AI 风格" : "＋ More Styles Coming"}</h3>
-            <p>${lang === "zh" ? "每次做出新视频风格，只需在 skills/<风格名>/SKILL.md 沉淀流程，并在 data/catalog.json 新增一条作品配置即可自动上新展示。" : "Each new video style is documented under skills/<style>/SKILL.md and added to data/catalog.json to publish instantly."}</p>
-          </div>
-          <div class="skill-code">skills/&lt;new-style-slug&gt;/SKILL.md</div>
-          <div class="skill-btns">
-            <a class="action-dl" href="${catalog.brand.repo}" target="_blank" rel="noopener">${lang === "zh" ? "查看仓库上新规范 ↗" : "Repo Guide ↗"}</a>
-          </div>
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.setAttribute("aria-selected", b.dataset.tab === tabName ? "true" : "false");
+      });
+      $("panelProcess").classList.toggle("active", tabName === "process");
+      $("panelSkill").classList.toggle("active", tabName === "skill");
+    }
+
+    function route() {
+      const hash = location.hash || "#/";
+      const m = hash.match(/^#work\/([a-z0-9-]+)$/i);
+      if (m) {
+        const w = catalog.works.find((x) => x.id === m[1]);
+        if (w) {
+          $("homeView").classList.add("hidden");
+          $("detailView").classList.remove("hidden");
+          switchTab("process");
+          renderDetail(w);
+          window.scrollTo({ top: 0 });
+          return;
+        }
+      }
+      // Pause video when returning home
+      $("detailVideo").pause();
+      $("detailView").classList.add("hidden");
+      $("homeView").classList.remove("hidden");
+      renderHome();
+      window.scrollTo({ top: 0 });
+    }
+
+    function openImageModal(src, caption) {
+      $("mediaModalInner").innerHTML = `
+        <img src="${src}" alt="${caption}">
+        <div class="modal-cap">
+          <span>${caption}</span>
+          <button class="btn-outline" type="button" onclick="closeModal()">${I18N[lang].closeModal}</button>
         </div>
       `;
-      shelf.querySelectorAll("[data-skill-path]").forEach((b) => {
-        b.onclick = () => openSkillModal(b.dataset.skillPath, b.dataset.skillId);
-      });
+      $("mediaModal").classList.add("open");
     }
 
-    async function openSkillModal(skillPath, skillId) {
-      $("skillModalTitle").textContent = `SKILL · ${skillId}`;
-      $("rawSkillLink").href = `${catalog.brand.repo}/blob/main/${skillPath}`;
-      $("skillModalContent").textContent = "Loading...";
-      $("copySkillBtn").textContent = I18N[lang].copySkill;
-      $("skillModal").classList.add("open");
-      try {
-        const res = await fetch(skillPath);
-        currentSkillText = await res.text();
-        $("skillModalContent").textContent = currentSkillText;
-      } catch (err) {
-        $("skillModalContent").textContent = `无法读取 ${skillPath}，请直接点击右上角 GitHub 查看。`;
-      }
+    function openVideoModal(src, poster, caption) {
+      $("mediaModalInner").innerHTML = `
+        <video src="${src}" poster="${poster}" controls autoplay playsinline style="width:min(960px,92vw);aspect-ratio:16/9;"></video>
+        <div class="modal-cap">
+          <span>${caption}</span>
+          <button class="btn-outline" type="button" onclick="closeModal()">${I18N[lang].closeModal}</button>
+        </div>
+      `;
+      $("mediaModal").classList.add("open");
     }
 
-    $("copySkillBtn").onclick = async () => {
-      if (!currentSkillText) return;
-      await navigator.clipboard.writeText(currentSkillText);
-      $("copySkillBtn").textContent = I18N[lang].copied;
-      setTimeout(() => { $("copySkillBtn").textContent = I18N[lang].copySkill; }, 1800);
+    window.closeModal = function () {
+      const v = $("mediaModalInner").querySelector("video");
+      if (v) v.pause();
+      $("mediaModal").classList.remove("open");
+      $("mediaModalInner").innerHTML = "";
     };
-    $("closeSkillBtn").onclick = () => $("skillModal").classList.remove("open");
-    $("skillModal").onclick = (e) => { if (e.target === $("skillModal")) $("skillModal").classList.remove("open"); };
-    $("lightboxModal").onclick = () => $("lightboxModal").classList.remove("open");
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        $("skillModal").classList.remove("open");
-        $("lightboxModal").classList.remove("open");
-      }
+
+    $("mediaModal").onclick = (e) => { if (e.target === $("mediaModal")) closeModal(); };
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.onclick = () => switchTab(b.dataset.tab);
     });
 
-    $("playBtn").onclick = () => {
-      const v = $("heroVideo");
+    $("detailPlayBtn").onclick = () => {
+      const v = $("detailVideo");
       v.currentTime = 0;
       v.play().catch(() => {});
     };
-    $("langToggle").onclick = () => {
+    $("jumpSkillBtn").onclick = () => {
+      switchTab("skill");
+      document.querySelector(".detail-tabs").scrollIntoView({ behavior: "smooth" });
+    };
+    $("copyPromptBtn").onclick = async () => {
+      await navigator.clipboard.writeText($("detailQuickPrompt").textContent);
+      $("copyPromptBtn").textContent = I18N[lang].copied;
+      setTimeout(() => { $("copyPromptBtn").textContent = I18N[lang].copyBtn; }, 1600);
+    };
+    $("copySkillBtn").onclick = async () => {
+      if (!loadedSkillText) return;
+      await navigator.clipboard.writeText(loadedSkillText);
+      $("copySkillBtn").textContent = I18N[lang].copied;
+      setTimeout(() => { $("copySkillBtn").textContent = I18N[lang].copySkillDoc; }, 1600);
+    };
+    $("langBtn").onclick = () => {
       lang = lang === "zh" ? "en" : "zh";
-      applyI18n();
+      applyStaticI18n();
+      route();
     };
 
+    window.addEventListener("hashchange", route);
+
     async function init() {
-      const res = await fetch("data/catalog.json");
-      catalog = await res.json();
-      $("repoLink").href = catalog.brand.repo;
-      const hashId = location.hash.replace(/^#/, "");
-      const initial = catalog.films.find((f) => f.id === hashId) || catalog.films[0];
-      currentFilmId = initial.id;
-      applyI18n();
+      const r = await fetch("data/catalog.json");
+      catalog = await r.json();
+      $("repoTopLink").href = catalog.brand.repo;
+      applyStaticI18n();
+      route();
     }
 
     init();
